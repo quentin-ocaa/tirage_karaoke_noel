@@ -1,0 +1,126 @@
+/* --- 1. IMPORTATION DE LA POLICE --- */
+@import url('https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap');
+
+/* --- 2. PALETTE DE COULEURS ET FOND --- */
+body {
+    /* Fond Rouge Doux/Bourgogne */
+    background-color: #8b0000; 
+    color: white;
+    font-family: 'Berkshire Swash', cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden; /* Important pour les décorations fixes */
+}
+
+.container {
+    text-align: center;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.1); /* Fond légèrement transparent */
+    border-radius: 15px;
+    border: 3px solid #ffd700; /* Bordure Or/Jaune */
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    position: relative; /* Base pour les décorations internes */
+    z-index: 10;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #ffd700; /* Titre Or */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
+    font-family: 'Berkshire Swash', cursive;
+}
+
+/* --- 3. AFFICHAGE DE LA CHANSON --- */
+.slot-display {
+    min-height: 70px;
+    font-size: 1.8em;
+    font-weight: bold;
+    margin: 30px 0;
+    padding: 20px 10px;
+    background: #fff; /* Fond Blanc pour une bonne lisibilité */
+    color: #8b0000; /* Texte Rouge Bordeaux */
+    border-radius: 8px;
+    border: 2px solid #ffd700; /* Bordure Or */
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+    font-family: 'Berkshire Swash', cursive;
+    transition: filter 0.5s ease-out, transform 0.5s ease-out;
+}
+
+/* --- 4. BOUTON --- */
+button {
+    background-color: #004d40; /* Vert Sapin */
+    color: white;
+    border: 2px solid #ffd700; 
+    padding: 18px 35px;
+    font-size: 1.3em;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    box-shadow: 0 4px #00332c; 
+    font-family: 'Berkshire Swash', cursive;
+}
+
+button:hover {
+    background-color: #00332c; 
+    transform: translateY(-2px);
+    box-shadow: 0 6px #00221c;
+}
+
+button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px #00221c;
+}
+
+.note {
+    font-size: 0.8em;
+    color: #ffcccb; /* Rouge clair/Rose */
+    margin-top: 25px;
+}
+
+/* --- 5. DÉCORATIONS SIMPLES EN CSS (Étoiles/Flocons) --- */
+
+/* Décoration dans le coin supérieur gauche */
+.container::before {
+    content: "⭐"; /* Étoile ou Grelot */
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    font-size: 2.5em;
+    animation: sparkle 1s infinite alternate; /* Animation scintillante */
+    z-index: 5;
+}
+
+/* Décoration dans le coin inférieur droit */
+.container::after {
+    content: "🎁"; /* Cadeau ou Flocon */
+    position: absolute;
+    bottom: -15px;
+    right: -15px;
+    font-size: 2.5em;
+    transform: rotate(10deg);
+    z-index: 5;
+}
+
+/* Effet de Scintillement (Animation Keyframes) */
+@keyframes sparkle {
+    from {
+        opacity: 0.8;
+        text-shadow: 0 0 5px #ffd700;
+    }
+    to {
+        opacity: 1;
+        text-shadow: 0 0 15px #ffd700, 0 0 20px #fff;
+    }
+}
+
+/* CLASSE POUR L'ANIMATION DE ROULEMENT */
+.is-rolling {
+    filter: blur(8px);
+    transform: translateY(5px);
+    transition: filter 0.1s linear, transform 0.1s linear; 
+}
